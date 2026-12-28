@@ -1204,6 +1204,37 @@
     });
   }
 
+  // Botón de equipo/permisos en sidebar
+  const membersBtn = document.getElementById('btnMembers');
+  if (membersBtn) {
+    membersBtn.addEventListener('click', () => {
+      const AC = window.StarkenFlow.AccessControl;
+      const AdminUI = window.StarkenFlow.AdminUI;
+      if (!AC || !AdminUI) {
+        toast('Supabase no configurado.', 'warn', 3000);
+        return;
+      }
+      const boardId = Store.getState().activeBoardId;
+      AdminUI.showMembersModal(boardId);
+    });
+  }
+
+  // Cargar permisos del usuario tras autenticación
+  if (window.StarkenFlow.AccessControl) {
+    window.addEventListener('load', async () => {
+      const AC = window.StarkenFlow.AccessControl;
+      const SB = window.StarkenFlow.SupabaseClient;
+      if (SB && SB.isOnline) {
+        const user = await SB.getUser();
+        if (user) {
+          const boardId = Store.getState().activeBoardId;
+          await AC.getUserRole(boardId);
+          AC.applyPermissions();
+        }
+      }
+    });
+  }
+
   // Botón de sesión en sidebar
   const authBtn = document.getElementById('btnAuth');
   if (authBtn) {

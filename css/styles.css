@@ -1799,3 +1799,39 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .board-subtitle { display: none; }
   .field-grid { grid-template-columns: 1fr; }
 }
+
+/* ============================================================
+   ACCESS CONTROL — Role Tags & Members Panel
+   ============================================================ */
+.role-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.member-row:hover {
+  background: var(--surface-2);
+  border-radius: 8px;
+}
+.member-avatar {
+  flex-shrink: 0;
+  font-family: var(--font-heading);
+}
+.invitation-banner {
+  animation: slideDown 0.3s ease;
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+[data-role="viewer"] [data-requires="edit"],
+[data-role="viewer"] .quick-add-btn,
+[data-role="viewer"] .card-move-btn {
+  opacity: 0.4;
+  pointer-events: none;
+}
+[data-role="viewer"] .kanban-card { cursor: default; }
