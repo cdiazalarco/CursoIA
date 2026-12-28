@@ -232,11 +232,10 @@
         slePercentile: 85,
         icon: 'layers',
         columns: [
-          { id: id + '_triage', name: 'Triaje', category: 'backlog', wipLimit: 0, wipMode: 'soft', policy: 'Entrada única de solicitudes.', color: '#64748B' },
-          { id: id + '_todo', name: 'Priorizado', category: 'todo', wipLimit: 5, wipMode: 'soft', policy: 'DoR: dueño y objetivo claros.', color: '#0EA5E9' },
-          { id: id + '_prog', name: 'En Curso', category: 'in_progress', wipLimit: 4, wipMode: 'soft', policy: 'Controlar envejecimiento vs SLE.', color: '#008B45' },
-          { id: id + '_rev', name: 'Revisión', category: 'in_progress', wipLimit: 3, wipMode: 'soft', policy: 'Validación final antes de cierre.', color: '#F26522' },
-          { id: id + '_done', name: 'Completado', category: 'done', wipLimit: 0, wipMode: 'soft', policy: 'DoD cumplido y verificado.', color: '#10B981' }
+          { id: id + '_backlog', name: 'Backlog', category: 'backlog', wipLimit: 0, wipMode: 'soft', policy: 'Ideas y solicitudes sin priorizar.', color: '#64748B' },
+          { id: id + '_todo', name: 'To Do', category: 'todo', wipLimit: 5, wipMode: 'soft', policy: 'Listo para trabajar.', color: '#0EA5E9' },
+          { id: id + '_doing', name: 'Doing', category: 'in_progress', wipLimit: 4, wipMode: 'soft', policy: 'Trabajo en curso activo.', color: '#008B45' },
+          { id: id + '_done', name: 'Done', category: 'done', wipLimit: 0, wipMode: 'soft', policy: 'Completado y verificado.', color: '#10B981' }
         ]
       };
       this.state.boards.push(board);

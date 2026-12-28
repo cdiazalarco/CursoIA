@@ -42,60 +42,10 @@
         slePercentile: 85,
         icon: 'truck',
         columns: [
-          {
-            id: 'c_ops_triage',
-            name: 'Triaje',
-            category: 'backlog',
-            wipLimit: 0,
-            wipMode: 'soft',
-            policy: 'Entrada única (front door). Verificar OF/área, zona y prioridad antes de pasar a Priorizado.',
-            color: '#64748B'
-          },
-          {
-            id: 'c_ops_ready',
-            name: 'Priorizado',
-            category: 'todo',
-            wipLimit: 5,
-            wipMode: 'soft',
-            policy: 'DoR: responsable humano asignado, servicio definido y criterio de éxito claro.',
-            color: '#0EA5E9'
-          },
-          {
-            id: 'c_ops_cd',
-            name: 'En Gestión CD',
-            category: 'in_progress',
-            wipLimit: 4,
-            wipMode: 'soft',
-            policy: 'Máximo 4 iniciativas activas en planta. Si se supera, detener ingresos y hacer swarm.',
-            color: '#008B45'
-          },
-          {
-            id: 'c_ops_transit',
-            name: 'En Ruta / Ejecución',
-            category: 'in_progress',
-            wipLimit: 4,
-            wipMode: 'hard',
-            policy: 'Límite WIP estricto (4). Priorizar tarjetas que superan el 70% del SLE (5 días).',
-            color: '#F26522'
-          },
-          {
-            id: 'c_ops_review',
-            name: 'Revisión / Excepción',
-            category: 'in_progress',
-            wipLimit: 3,
-            wipMode: 'soft',
-            policy: 'Esperando validación de sucursal, cliente o cumplimiento. Etiquetar causa de bloqueo.',
-            color: '#EAB308'
-          },
-          {
-            id: 'c_ops_done',
-            name: 'Completado',
-            category: 'done',
-            wipLimit: 0,
-            wipMode: 'soft',
-            policy: 'DoD: entregado/cerrado con evidencia y cierre en sistema.',
-            color: '#10B981'
-          }
+          { id: 'c_ops_backlog', name: 'Backlog', category: 'backlog', wipLimit: 0, wipMode: 'soft', policy: 'Ideas y solicitudes sin priorizar.', color: '#64748B' },
+          { id: 'c_ops_todo', name: 'To Do', category: 'todo', wipLimit: 5, wipMode: 'soft', policy: 'Listo para trabajar.', color: '#0EA5E9' },
+          { id: 'c_ops_doing', name: 'Doing', category: 'in_progress', wipLimit: 4, wipMode: 'soft', policy: 'Trabajo en curso activo.', color: '#008B45' },
+          { id: 'c_ops_done', name: 'Done', category: 'done', wipLimit: 0, wipMode: 'soft', policy: 'Completado y verificado.', color: '#10B981' }
         ]
       },
       {
@@ -107,11 +57,10 @@
         slePercentile: 85,
         icon: 'cpu',
         columns: [
-          { id: 'c_tech_triage', name: 'Triaje TI', category: 'backlog', wipLimit: 0, wipMode: 'soft', policy: 'Requerimientos entrantes de producto y operación.', color: '#64748B' },
-          { id: 'c_tech_todo', name: 'Por Hacer', category: 'todo', wipLimit: 5, wipMode: 'soft', policy: 'DoR: spec breve y dependencia identificada.', color: '#0EA5E9' },
-          { id: 'c_tech_dev', name: 'En Desarrollo', category: 'in_progress', wipLimit: 4, wipMode: 'soft', policy: 'Pull solo cuando haya capacidad libre.', color: '#008B45' },
-          { id: 'c_tech_qa', name: 'Code Review / QA', category: 'in_progress', wipLimit: 3, wipMode: 'soft', policy: 'DoD: tests automáticos y verificación en staging.', color: '#F26522' },
-          { id: 'c_tech_done', name: 'Desplegado', category: 'done', wipLimit: 0, wipMode: 'soft', policy: 'En producción con telemetría activa.', color: '#10B981' }
+          { id: 'c_tech_backlog', name: 'Backlog', category: 'backlog', wipLimit: 0, wipMode: 'soft', policy: 'Ideas y solicitudes sin priorizar.', color: '#64748B' },
+          { id: 'c_tech_todo', name: 'To Do', category: 'todo', wipLimit: 5, wipMode: 'soft', policy: 'Listo para trabajar.', color: '#0EA5E9' },
+          { id: 'c_tech_doing', name: 'Doing', category: 'in_progress', wipLimit: 4, wipMode: 'soft', policy: 'Trabajo en curso activo.', color: '#008B45' },
+          { id: 'c_tech_done', name: 'Done', category: 'done', wipLimit: 0, wipMode: 'soft', policy: 'Completado y verificado.', color: '#10B981' }
         ]
       },
       {
@@ -123,10 +72,10 @@
         slePercentile: 85,
         icon: 'shield',
         columns: [
-          { id: 'c_vip_new', name: 'Ingreso', category: 'todo', wipLimit: 6, wipMode: 'soft', policy: 'Clasificar severidad y validar número de OF.', color: '#0EA5E9' },
-          { id: 'c_vip_inv', name: 'Investigación', category: 'in_progress', wipLimit: 4, wipMode: 'soft', policy: 'Trazar escaneos en CD origen/destino.', color: '#008B45' },
-          { id: 'c_vip_wait', name: 'Esperando Tercero', category: 'in_progress', wipLimit: 3, wipMode: 'soft', policy: 'Seguimiento automático cada 12 horas.', color: '#EAB308' },
-          { id: 'c_vip_done', name: 'Resuelto', category: 'done', wipLimit: 0, wipMode: 'soft', policy: 'Confirmación del cliente y registro de causa raíz.', color: '#10B981' }
+          { id: 'c_vip_backlog', name: 'Backlog', category: 'backlog', wipLimit: 0, wipMode: 'soft', policy: 'Ideas y solicitudes sin priorizar.', color: '#64748B' },
+          { id: 'c_vip_todo', name: 'To Do', category: 'todo', wipLimit: 5, wipMode: 'soft', policy: 'Listo para trabajar.', color: '#0EA5E9' },
+          { id: 'c_vip_doing', name: 'Doing', category: 'in_progress', wipLimit: 4, wipMode: 'soft', policy: 'Trabajo en curso activo.', color: '#008B45' },
+          { id: 'c_vip_done', name: 'Done', category: 'done', wipLimit: 0, wipMode: 'soft', policy: 'Completado y verificado.', color: '#10B981' }
         ]
       }
     ];
@@ -143,7 +92,7 @@
     const cards = [
       // === BOARD 1: OPERACIONES & DESPACHOS ===
       {
-        id: 'STKN-101', boardId: 'b_ops', columnId: 'c_ops_triage', rank: nextRank('c_ops_triage'),
+        id: 'STKN-101', boardId: 'b_ops', columnId: 'c_ops_backlog', rank: nextRank('c_ops_backlog'),
         title: 'Evaluar refuerzo de turnos nocturnos en andén sur CD Pudahuel',
         description: 'El volumen e-commerce proyectado para enero sube un 18%. Revisar dotación y costos de turnos 22:00–06:00 para sostener salida Express antes de las 07:00.',
         ofNumber: '', zone: 'RM / Central', service: 'Normal', priority: 'media',
@@ -156,7 +105,7 @@
         ]
       },
       {
-        id: 'STKN-102', boardId: 'b_ops', columnId: 'c_ops_triage', rank: nextRank('c_ops_triage'),
+        id: 'STKN-102', boardId: 'b_ops', columnId: 'c_ops_backlog', rank: nextRank('c_ops_backlog'),
         title: 'Revisar nueva ruta alimentadora express Temuco → Valdivia',
         description: 'Reducir tiempo de tránsito sur conectando directamente en madrugada sin parada intermedia en Osorno.',
         ofNumber: '', zone: 'Sur-Austral', service: 'Express', priority: 'alta',
@@ -166,7 +115,7 @@
         checklist: []
       },
       {
-        id: 'STKN-103', boardId: 'b_ops', columnId: 'c_ops_ready', rank: nextRank('c_ops_ready'),
+        id: 'STKN-103', boardId: 'b_ops', columnId: 'c_ops_todo', rank: nextRank('c_ops_todo'),
         title: 'Estandarizar embalaje reforzado para carga frágil en sucursales RM',
         description: 'Implementar kit único de protección y lista de verificación rápida en mesón para reducir tasa de siniestros.',
         ofNumber: '', zone: 'RM / Central', service: 'Red Sucursales', priority: 'media',
@@ -180,7 +129,7 @@
         ]
       },
       {
-        id: 'STKN-104', boardId: 'b_ops', columnId: 'c_ops_ready', rank: nextRank('c_ops_ready'),
+        id: 'STKN-104', boardId: 'b_ops', columnId: 'c_ops_todo', rank: nextRank('c_ops_todo'),
         title: 'Habilitar retiro rápido QR en lockers estación Metro y retail',
         description: 'Coordinar con equipo digital la señalética y flujo de contingencia cuando un locker alcanza el 100% de ocupación.',
         ofNumber: '', zone: 'RM / Central', service: 'Red Sucursales', priority: 'alta',
@@ -193,7 +142,7 @@
         ]
       },
       {
-        id: 'STKN-105', boardId: 'b_ops', columnId: 'c_ops_cd', rank: nextRank('c_ops_cd'),
+        id: 'STKN-105', boardId: 'b_ops', columnId: 'c_ops_doing', rank: nextRank('c_ops_doing'),
         title: 'Calibrar sorter óptico línea 3 — lectura etiquetas térmicas',
         description: 'Aumentó el rechazo por código borroso al 4,2%. Ajustar luminancia y protocolo de impresión en sucursales críticas.',
         ofNumber: '948271034', zone: 'RM / Central', service: 'Normal', priority: 'urgente',
@@ -207,7 +156,7 @@
         ]
       },
       {
-        id: 'STKN-106', boardId: 'b_ops', columnId: 'c_ops_cd', rank: nextRank('c_ops_cd'),
+        id: 'STKN-106', boardId: 'b_ops', columnId: 'c_ops_doing', rank: nextRank('c_ops_doing'),
         title: 'Despacho prioritario lote equipamiento médico Antofagasta',
         description: 'Consolidar 14 bultos con cadena de prioridad Express aérea y confirmación de recepción firmada.',
         ofNumber: '948305118', zone: 'Norte', service: 'Express', priority: 'alta',
@@ -220,7 +169,7 @@
         ]
       },
       {
-        id: 'STKN-107', boardId: 'b_ops', columnId: 'c_ops_cd', rank: nextRank('c_ops_cd'),
+        id: 'STKN-107', boardId: 'b_ops', columnId: 'c_ops_doing', rank: nextRank('c_ops_doing'),
         title: 'Rebalanceo de jaulas y pallets CD Lo Espejo → Concepción',
         description: 'Liberar saturación del corredor 4 y adelantar consolidación de carga voluminosa hacia Bío-Bío.',
         ofNumber: '', zone: 'Centro-Sur', service: 'Normal', priority: 'media',
@@ -230,7 +179,7 @@
         checklist: []
       },
       {
-        id: 'STKN-108', boardId: 'b_ops', columnId: 'c_ops_transit', rank: nextRank('c_ops_transit'),
+        id: 'STKN-108', boardId: 'b_ops', columnId: 'c_ops_doing', rank: nextRank('c_ops_doing'),
         title: 'Seguimiento contingencia climática tramo Osorno → Puerto Montt',
         description: 'Reprogramación preventiva de 3 ramplas por neblina y cierre temporal de acceso. Notificar ETA actualizado a clientes PRO.',
         ofNumber: '948289402', zone: 'Sur-Austral', service: 'Incidencia', priority: 'urgente',
@@ -244,7 +193,7 @@
         ]
       },
       {
-        id: 'STKN-109', boardId: 'b_ops', columnId: 'c_ops_transit', rank: nextRank('c_ops_transit'),
+        id: 'STKN-109', boardId: 'b_ops', columnId: 'c_ops_doing', rank: nextRank('c_ops_doing'),
         title: 'Piloto reparto última milla con furgones eléctricos Providencia',
         description: 'Evaluar autonomía real, costo por entrega y tiempo de carga nocturna en 6 unidades eléctricas.',
         ofNumber: '', zone: 'RM / Central', service: 'Red Sucursales', priority: 'alta',
@@ -258,7 +207,7 @@
         ]
       },
       {
-        id: 'STKN-110', boardId: 'b_ops', columnId: 'c_ops_transit', rank: nextRank('c_ops_transit'),
+        id: 'STKN-110', boardId: 'b_ops', columnId: 'c_ops_doing', rank: nextRank('c_ops_doing'),
         title: 'Operativo carga regional Cyber — Iquique y Calama',
         description: 'Doble frecuencia de salida desde Hub Norte para mantener promesa de entrega < 48h.',
         ofNumber: '948294881', zone: 'Norte', service: 'Express', priority: 'alta',
@@ -268,7 +217,7 @@
         checklist: []
       },
       {
-        id: 'STKN-111', boardId: 'b_ops', columnId: 'c_ops_review', rank: nextRank('c_ops_review'),
+        id: 'STKN-111', boardId: 'b_ops', columnId: 'c_ops_doing', rank: nextRank('c_ops_doing'),
         title: 'Aprobación tarifa especial transporte refrigerado clientes agro',
         description: 'Propuesta comercial lista; pendiente firma de comité financiero y anexos legales.',
         ofNumber: '', zone: 'Centro-Sur', service: 'Normal', priority: 'media',
@@ -281,7 +230,7 @@
         ]
       },
       {
-        id: 'STKN-112', boardId: 'b_ops', columnId: 'c_ops_review', rank: nextRank('c_ops_review'),
+        id: 'STKN-112', boardId: 'b_ops', columnId: 'c_ops_doing', rank: nextRank('c_ops_doing'),
         title: 'Validar acta de entrega y cierre OF rezagada Punta Arenas',
         description: 'Paquete recuperado en sucursal destino. Falta confirmación telefónica de destinatario.',
         ofNumber: '948210557', zone: 'Sur-Austral', service: 'Incidencia', priority: 'alta',
@@ -316,7 +265,7 @@
 
       // === BOARD 2: PLATAFORMA DIGITAL & TI ===
       {
-        id: 'STKN-201', boardId: 'b_tech', columnId: 'c_tech_triage', rank: nextRank('c_tech_triage'),
+        id: 'STKN-201', boardId: 'b_tech', columnId: 'c_tech_backlog', rank: nextRank('c_tech_backlog'),
         title: 'Exponer servidor MCP de lectura segura de tracking OF para clientes PRO',
         description: 'Permitir que asistentes IA de clientes e-commerce consulten estado de despachos mediante OAuth y scope read-only.',
         ofNumber: '', zone: 'Nacional', service: 'TI / API', priority: 'alta',
@@ -339,7 +288,7 @@
         ]
       },
       {
-        id: 'STKN-203', boardId: 'b_tech', columnId: 'c_tech_dev', rank: nextRank('c_tech_dev'),
+        id: 'STKN-203', boardId: 'b_tech', columnId: 'c_tech_doing', rank: nextRank('c_tech_doing'),
         title: 'Optimizar latencia de búsqueda de OF en Portal Seguimiento (< 120ms)',
         description: 'Agregar índice compuesto en PostgreSQL y caché de lectura para eventos activos en tránsito.',
         ofNumber: '', zone: 'Nacional', service: 'TI / API', priority: 'alta',
@@ -352,7 +301,7 @@
         ]
       },
       {
-        id: 'STKN-204', boardId: 'b_tech', columnId: 'c_tech_qa', rank: nextRank('c_tech_qa'),
+        id: 'STKN-204', boardId: 'b_tech', columnId: 'c_tech_doing', rank: nextRank('c_tech_doing'),
         title: 'Cumplimiento WCAG 2.2 AA en cotizador web móvil',
         description: 'Asegurar targets mínimos de 24×24px, foco visible no oscurecido y navegación por teclado completa.',
         ofNumber: '', zone: 'Nacional', service: 'TI / API', priority: 'media',
@@ -374,7 +323,7 @@
 
       // === BOARD 3: SOPORTE & RECLAMOS VIP ===
       {
-        id: 'STKN-301', boardId: 'b_vip', columnId: 'c_vip_new', rank: nextRank('c_vip_new'),
+        id: 'STKN-301', boardId: 'b_vip', columnId: 'c_vip_todo', rank: nextRank('c_vip_todo'),
         title: 'Retraso despacho mayorista retail — 22 OF en espera',
         description: 'Cliente Starken PRO solicita ventana garantizada antes de apertura de tienda mañana 09:00.',
         ofNumber: '948311002', zone: 'RM / Central', service: 'Express', priority: 'urgente',
@@ -384,7 +333,7 @@
         checklist: []
       },
       {
-        id: 'STKN-302', boardId: 'b_vip', columnId: 'c_vip_inv', rank: nextRank('c_vip_inv'),
+        id: 'STKN-302', boardId: 'b_vip', columnId: 'c_vip_doing', rank: nextRank('c_vip_doing'),
         title: 'Verificar escaneo de arribo OF 948277419 en agencia Rancagua',
         description: 'Sin movimiento registrado hace 36 horas; cruzar con registro fotográfico de andén.',
         ofNumber: '948277419', zone: 'Centro-Sur', service: 'Incidencia', priority: 'alta',
@@ -394,7 +343,7 @@
         checklist: []
       },
       {
-        id: 'STKN-303', boardId: 'b_vip', columnId: 'c_vip_wait', rank: nextRank('c_vip_wait'),
+        id: 'STKN-303', boardId: 'b_vip', columnId: 'c_vip_doing', rank: nextRank('c_vip_doing'),
         title: 'Reagendar segunda visita domicilio cliente clínica Dental Sur',
         description: 'Destinatario ausente en intento 1; esperando confirmación de horario por WhatsApp.',
         ofNumber: '948265890', zone: 'Sur-Austral', service: 'Normal', priority: 'media',
@@ -477,7 +426,7 @@
         enabled: true,
         trigger: 'CARD_MOVED',
         conditionField: 'columnId',
-        conditionValue: 'c_ops_transit',
+        conditionValue: 'c_ops_doing',
         actionType: 'ADD_TAG',
         actionValue: 'En Monitoreo',
         executions: 6
@@ -537,7 +486,7 @@
         eventType: 'CARD_MOVED',
         actor: 'Valentina Soto',
         timestamp: daysAgo(3, 2),
-        payload: { from: 'c_ops_ready', to: 'c_ops_cd', rank: cards.find((c) => c.id === 'STKN-105').rank }
+        payload: { from: 'c_ops_todo', to: 'c_ops_doing', rank: cards.find((c) => c.id === 'STKN-105').rank }
       },
       {
         eventId: 'evt_seed_3',
