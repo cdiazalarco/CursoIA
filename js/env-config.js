@@ -13,7 +13,7 @@
   global.__STARKEN_ENV__ = {
     // Dejar vacíos para modo local-only (localStorage).
     // Llenar desde Supabase > Settings > API
-    SUPABASE_URL: '',
-    SUPABASE_ANON_KEY: ''
+    SUPABASE_URL: 'https://akdxlwdzdwmhffvnwnjr.supabase.co',
+    SUPABASE_ANON_KEY: 'sb_publishable_g0wXqKmEMCI62qN7JePdIg_BqiNrWKe'
   };
 })(window);
