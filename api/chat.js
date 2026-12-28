@@ -25,6 +25,9 @@ Puedes sugerir cómo organizar tareas, priorizar trabajo, resolver bloqueos y me
 Si te preguntan algo fuera del ámbito de gestión de proyectos o logística, responde brevemente y redirige al tema.`
   };
 
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
+
   try {
     const response = await fetch('https://integrate.api.nvidia.com/v1/chat/completions', {
       method: 'POST',
@@ -34,15 +37,17 @@ Si te preguntan algo fuera del ámbito de gestión de proyectos o logística, re
         'Accept': 'application/json'
       },
       body: JSON.stringify({
-        model: 'nvidia/nemotron-3.5-bolt-e4b',
-        messages: [systemPrompt, ...messages],
+        model: 'nvidia/llama-3.1-nemotron-nano-8b-v1',
+        messages: [systemPrompt, ...messages.slice(-6)],
         temperature: 0.7,
         top_p: 0.95,
-        max_tokens: 1024,
-        seed: 42,
+        max_tokens: 512,
         stream: false
-      })
+      }),
+      signal: controller.signal
     });
+
+    clearTimeout(timeout);
 
     if (!response.ok) {
       const errorText = await response.text();
@@ -53,6 +58,11 @@ Si te preguntan algo fuera del ámbito de gestión de proyectos o logística, re
     const data = await response.json();
     res.status(200).json(data);
   } catch (err) {
+    clearTimeout(timeout);
+    if (err.name === 'AbortError') {
+      res.status(504).json({ error: 'La API de IA tardó demasiado. Intenta de nuevo.' });
+      return;
+    }
     res.status(500).json({ error: 'Failed to reach NVIDIA API', detail: err.message });
   }
 }

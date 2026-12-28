@@ -115,11 +115,15 @@
     const loader = addLoading();
 
     try {
+      const ac = new AbortController();
+      const tid = setTimeout(() => ac.abort(), 15000);
       const res = await fetch(ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: history.slice(-10) })
+        body: JSON.stringify({ messages: history.slice(-10) }),
+        signal: ac.signal
       });
+      clearTimeout(tid);
 
       loader.remove();
 
@@ -135,7 +139,7 @@
       addBotMessage(reply);
     } catch (e) {
       loader.remove();
-      addBotMessage('Error de conexión. Verifica tu red e intenta de nuevo.');
+      addBotMessage(e.name === 'AbortError' ? 'La respuesta tardó demasiado. Intenta de nuevo.' : 'Error de conexión. Verifica tu red e intenta de nuevo.');
     }
   }
 
