@@ -37,12 +37,13 @@ export default async function handler(req) {
         'Accept': 'application/json'
       },
       body: JSON.stringify({
-        model: 'nvidia/nemotron-3.5-bolt-e4b',
+        model: 'nvidia/nemotron-3.5-lightning-30b-a3b',
         messages: [systemPrompt, ...messages.slice(-6)],
         temperature: 0.7,
         top_p: 0.95,
         max_tokens: 512,
-        stream: false
+        stream: false,
+        chat_template_kwargs: { enable_thinking: false }
       }),
       signal: controller.signal
     });
