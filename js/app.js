@@ -1195,4 +1195,34 @@
   // Arranque
   bindEvents();
   renderMain();
+
+  // Inicializar Supabase Auth (se ejecuta después del render inicial)
+  if (window.StarkenFlow.AuthUI) {
+    // Esperar a que el SDK de Supabase cargue (defer)
+    window.addEventListener('load', () => {
+      window.StarkenFlow.AuthUI.initAuth();
+    });
+  }
+
+  // Botón de sesión en sidebar
+  const authBtn = document.getElementById('btnAuth');
+  if (authBtn) {
+    authBtn.addEventListener('click', async () => {
+      const SB = window.StarkenFlow.SupabaseClient;
+      if (!SB || !SB.isOnline) {
+        toast('Supabase no configurado. Edita env-config.js con tus credenciales.', 'warn', 4000);
+        return;
+      }
+      const user = await SB.getUser();
+      if (user) {
+        if (confirm('¿Cerrar sesión de ' + user.email + '?')) {
+          await SB.signOut();
+          window.StarkenFlow.AuthUI.updateSyncPill(false);
+          toast('Sesión cerrada', 'default');
+        }
+      } else {
+        window.StarkenFlow.AuthUI.showAuthModal('login');
+      }
+    });
+  }
 })();

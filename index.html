@@ -78,6 +78,10 @@
       </div>
 
       <div class="sidebar-footer">
+        <button type="button" class="nav-item" id="btnAuth" title="Iniciar sesión o gestionar cuenta Supabase">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span class="nav-label">Cuenta / Sync</span>
+        </button>
         <div class="local-first-pill" title="Todos los cambios se guardan al instante en el navegador (0 ms latencia)">
           <span class="status-dot" aria-hidden="true"></span>
           <span>Local-first · O(1) sync</span>
@@ -195,11 +199,17 @@
   <!-- TOASTS -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <!-- SCRIPTS MODULARES (100% compatibles con file:// y HTTP, cero dependencias) -->
+  <!-- Supabase SDK (CDN, solo se activa si env-config tiene credenciales) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" defer></script>
+
+  <!-- SCRIPTS MODULARES (100% compatibles con file:// y HTTP) -->
+  <script src="js/env-config.js"></script>
   <script src="js/fractional-index.js"></script>
   <script src="js/ai-triage.js"></script>
   <script src="js/seed-data.js"></script>
   <script src="js/store.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/auth-ui.js"></script>
   <script src="js/charts.js"></script>
   <script src="js/dnd.js"></script>
   <script src="js/views.js"></script>
