@@ -1204,6 +1204,12 @@
     });
   }
 
+  // Botón de chat IA
+  const chatFab = document.getElementById('chatFab');
+  if (chatFab && window.StarkenFlow.ChatUI) {
+    chatFab.addEventListener('click', () => window.StarkenFlow.ChatUI.toggle());
+  }
+
   // Botón de equipo/permisos en sidebar
   const membersBtn = document.getElementById('btnMembers');
   if (membersBtn) {
