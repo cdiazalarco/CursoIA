@@ -1,0 +1,10 @@
+{
+  "name": "Starken Flow — Torre de Control Kanban",
+  "short_name": "Starken Flow",
+  "description": "Plataforma Kanban web local-first de alto impacto para operaciones, logística y proyectos digitales Starken.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#09110E",
+  "theme_color": "#008B45",
+  "lang": "es-CL"
+}
