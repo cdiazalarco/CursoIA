@@ -37,7 +37,7 @@
     if (!board) return '';
     const state = Store.getState();
     const cards = state.cards.filter(c => c.boardId === board.id);
-    const members = state.teamMembers || [];
+    const members = state.users || [];
     const getMember = id => { const m = members.find(x => x.id === id); return m ? m.initials || m.name : ''; };
     const detail = board.columns.map(col => {
       const colCards = cards.filter(c => c.columnId === col.id);
