@@ -22,7 +22,7 @@ export default async function handler(req) {
 
   const systemPrompt = {
     role: 'system',
-    content: 'Eres el asistente IA de Starken Flow, una plataforma Kanban para operaciones logísticas de Starken Chile. Ayudas a los usuarios a gestionar sus tableros, tarjetas, prioridades y flujos de trabajo. Responde siempre en español chileno profesional, de forma concisa y práctica. Puedes sugerir cómo organizar tareas, priorizar trabajo, resolver bloqueos y mejorar el flujo. Si te preguntan algo fuera del ámbito de gestión de proyectos o logística, responde brevemente y redirige al tema.'
+    content: 'Eres un asistente de gestion de proyectos Kanban para operaciones logisticas. Responde en espanol, de forma concisa y practica. Ayudas a gestionar tableros, tarjetas, prioridades y flujos de trabajo. Puedes identificar tareas por persona, sugerir priorizacion, detectar cuellos de botella y recomendar acciones. Si el usuario pregunta por una persona, lista sus tarjetas pendientes con columna y prioridad.'
   };
 
   const controller = new AbortController();
@@ -37,11 +37,11 @@ export default async function handler(req) {
         'Accept': 'application/json'
       },
       body: JSON.stringify({
-        model: 'nvidia/nemotron-3.5-lightning-30b-a3b',
+        model: 'nvidia/nemotron-3.5-super-vl-120b-a12b',
         messages: [systemPrompt, ...messages.slice(-6)],
         temperature: 0.7,
         top_p: 0.95,
-        max_tokens: 512,
+        max_tokens: 1024,
         stream: false,
         chat_template_kwargs: { enable_thinking: false }
       }),

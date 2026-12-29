@@ -31,12 +31,22 @@
     if (!Store) return '';
     const board = Store.getActiveBoard();
     if (!board) return '';
-    const cards = Store.getState().cards.filter(c => c.boardId === board.id);
-    const summary = board.columns.map(col => {
+    const state = Store.getState();
+    const cards = state.cards.filter(c => c.boardId === board.id);
+    const members = state.teamMembers || [];
+    const getMember = id => { const m = members.find(x => x.id === id); return m ? m.initials || m.name : ''; };
+    const detail = board.columns.map(col => {
       const colCards = cards.filter(c => c.columnId === col.id);
-      return `${col.name}: ${colCards.length} tarjetas`;
-    }).join(', ');
-    return `\n[Tablero activo: "${board.name}" — ${summary}]`;
+      if (!colCards.length) return `${col.name}: vacia`;
+      const list = colCards.map(c => {
+        const assignee = getMember(c.assigneeId);
+        const prio = c.priority || '';
+        const blocked = c.blocked ? ' [BLOQUEADA]' : '';
+        return `  - ${c.code} "${c.title}" (${prio}${assignee ? ', asignado a ' + assignee : ''}${blocked})`;
+      }).join('\n');
+      return `${col.name} (${colCards.length}):\n${list}`;
+    }).join('\n');
+    return `\n[Tablero activo: "${board.name}"]\n${detail}`;
   }
 
   function createPanel() {
