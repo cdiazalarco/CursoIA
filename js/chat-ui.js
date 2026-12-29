@@ -1,5 +1,5 @@
 /**
- * Starken Flow — Chat IA (NVIDIA Nemotron)
+ * Starken Flow — Chat IA with Voice (NVIDIA Nemotron + STT/TTS)
  */
 (function () {
   'use strict';
@@ -10,7 +10,12 @@
   let messagesEl = null;
   let inputEl = null;
   let sendBtn = null;
+  let micBtn = null;
+  let voiceToggle = null;
   let isOpen = false;
+  let voiceMode = false;
+  let isListening = false;
+  let autoSendTimeout = null;
 
   function esc(s) {
     const d = document.createElement('div');
@@ -62,11 +67,22 @@
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
           <span>Asistente IA</span>
         </div>
-        <button type="button" class="chat-close" title="Cerrar chat">&times;</button>
+        <div class="chat-header-right">
+          <button type="button" class="voice-toggle" title="Activar lectura de respuestas por voz">
+            <svg class="voice-off-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+            <svg class="voice-on-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          </button>
+          <button type="button" class="chat-close" title="Cerrar chat">&times;</button>
+        </div>
       </div>
       <div class="chat-messages" role="log" aria-live="polite"></div>
       <form class="chat-input-row" autocomplete="off">
-        <input type="text" class="chat-input" placeholder="Escribe tu mensaje…" maxlength="2000" />
+        <input type="text" class="chat-input" placeholder="Escribe o habla tu mensaje..." maxlength="2000" />
+        <button type="button" class="chat-mic" title="Hablar">
+          <svg class="mic-idle" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          <div class="mic-pulse" style="display:none"><span></span><span></span><span></span></div>
+          <svg class="mic-processing" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </button>
         <button type="submit" class="chat-send" title="Enviar" disabled>
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
         </button>
@@ -76,25 +92,105 @@
     messagesEl = panel.querySelector('.chat-messages');
     inputEl = panel.querySelector('.chat-input');
     sendBtn = panel.querySelector('.chat-send');
+    micBtn = panel.querySelector('.chat-mic');
+    voiceToggle = panel.querySelector('.voice-toggle');
 
     panel.querySelector('.chat-close').addEventListener('click', toggleChat);
-    inputEl.addEventListener('input', () => {
-      sendBtn.disabled = !inputEl.value.trim();
-    });
-    panel.querySelector('.chat-input-row').addEventListener('submit', (e) => {
-      e.preventDefault();
-      sendMessage();
+    inputEl.addEventListener('input', () => { sendBtn.disabled = !inputEl.value.trim(); });
+    panel.querySelector('.chat-input-row').addEventListener('submit', (e) => { e.preventDefault(); sendMessage(); });
+
+    voiceToggle.addEventListener('click', () => {
+      voiceMode = !voiceMode;
+      const Voice = window.StarkenFlow?.Voice;
+      if (Voice) Voice.enabled = voiceMode;
+      voiceToggle.querySelector('.voice-off-icon').style.display = voiceMode ? 'none' : '';
+      voiceToggle.querySelector('.voice-on-icon').style.display = voiceMode ? '' : 'none';
+      voiceToggle.classList.toggle('active', voiceMode);
+      voiceToggle.title = voiceMode ? 'Desactivar lectura por voz' : 'Activar lectura por voz';
     });
 
-    addBotMessage('¡Hola! Soy el asistente IA de Starken Flow. Puedo ayudarte a gestionar tu tablero Kanban, priorizar tareas y resolver dudas operativas. ¿En qué te puedo ayudar?');
+    micBtn.addEventListener('click', toggleMic);
+
+    addBotMessage('Hola! Soy el asistente IA de Starken Flow. Puedo ayudarte a gestionar tu tablero Kanban. Usa el microfono para hablar o escribe tu mensaje.');
+  }
+
+  function toggleMic() {
+    const Voice = window.StarkenFlow?.Voice;
+    if (!Voice || !Voice.sttAvailable) {
+      addSystemMessage('Tu navegador no soporta reconocimiento de voz. Usa Chrome o Edge.');
+      return;
+    }
+    if (isListening) {
+      Voice.stopListening();
+      setMicState('idle');
+      isListening = false;
+      return;
+    }
+    Voice.stopSpeaking();
+    isListening = true;
+    Voice.startListening(
+      (text, isFinal) => {
+        inputEl.value = text;
+        sendBtn.disabled = !text.trim();
+        if (autoSendTimeout) clearTimeout(autoSendTimeout);
+        if (isFinal && text.trim()) {
+          autoSendTimeout = setTimeout(() => { sendMessage(); setMicState('idle'); isListening = false; }, 1200);
+        }
+      },
+      (state) => { setMicState(state); if (state === 'idle') isListening = false; }
+    );
+  }
+
+  function setMicState(state) {
+    if (!micBtn) return;
+    micBtn.querySelector('.mic-idle').style.display = state === 'idle' ? '' : 'none';
+    micBtn.querySelector('.mic-pulse').style.display = state === 'listening' ? '' : 'none';
+    micBtn.querySelector('.mic-processing').style.display = state === 'processing' ? '' : 'none';
+    micBtn.classList.toggle('listening', state === 'listening');
+    micBtn.classList.toggle('processing', state === 'processing');
+  }
+
+  function addSystemMessage(text) {
+    const div = document.createElement('div');
+    div.className = 'chat-msg chat-msg-system';
+    div.innerHTML = `<div class="chat-bubble chat-bubble-system">${esc(text)}</div>`;
+    messagesEl.appendChild(div);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
   }
 
   function addBotMessage(text) {
     const div = document.createElement('div');
     div.className = 'chat-msg chat-msg-bot';
-    div.innerHTML = `<div class="chat-bubble chat-bubble-bot">${formatMessage(text)}</div>`;
+    const bubble = document.createElement('div');
+    bubble.className = 'chat-bubble chat-bubble-bot';
+    bubble.innerHTML = formatMessage(text);
+
+    const listenBtn = document.createElement('button');
+    listenBtn.type = 'button';
+    listenBtn.className = 'bubble-listen-btn';
+    listenBtn.title = 'Escuchar';
+    listenBtn.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>';
+    let playing = false;
+    listenBtn.addEventListener('click', () => {
+      const Voice = window.StarkenFlow?.Voice;
+      if (!Voice) return;
+      if (playing) {
+        Voice.stopSpeaking();
+        listenBtn.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>';
+        listenBtn.title = 'Escuchar'; playing = false;
+      } else {
+        Voice.speak(text,
+          () => { listenBtn.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>'; listenBtn.title = 'Pausar'; playing = true; },
+          () => { listenBtn.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>'; listenBtn.title = 'Escuchar'; playing = false; }
+        );
+      }
+    });
+    bubble.appendChild(listenBtn);
+    div.appendChild(bubble);
     messagesEl.appendChild(div);
     messagesEl.scrollTop = messagesEl.scrollHeight;
+
+    if (voiceMode && window.StarkenFlow?.Voice) window.StarkenFlow.Voice.speak(text);
   }
 
   function addUserMessage(text) {
@@ -117,20 +213,22 @@
   async function sendMessage() {
     const text = inputEl.value.trim();
     if (!text) return;
+    if (autoSendTimeout) { clearTimeout(autoSendTimeout); autoSendTimeout = null; }
 
     inputEl.value = '';
     sendBtn.disabled = true;
     addUserMessage(text);
 
     const context = getBoardContext();
-    const userMsg = { role: 'user', content: text + context };
+    const voiceFlag = voiceMode ? '\n[MODO VOZ ACTIVO: responde conversacionalmente, oraciones cortas, sin markdown complejo]' : '';
+    const userMsg = { role: 'user', content: text + context + voiceFlag };
     history.push(userMsg);
 
     const loader = addLoading();
 
     try {
       const ac = new AbortController();
-      const tid = setTimeout(() => ac.abort(), 15000);
+      const tid = setTimeout(() => ac.abort(), 25000);
       const res = await fetch(ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -138,7 +236,6 @@
         signal: ac.signal
       });
       clearTimeout(tid);
-
       loader.remove();
 
       if (!res.ok) {
@@ -153,7 +250,7 @@
       addBotMessage(reply);
     } catch (e) {
       loader.remove();
-      addBotMessage(e.name === 'AbortError' ? 'La respuesta tardó demasiado. Intenta de nuevo.' : 'Error de conexión. Verifica tu red e intenta de nuevo.');
+      addBotMessage(e.name === 'AbortError' ? 'La respuesta tardo demasiado. Intenta de nuevo.' : 'Error de conexion. Verifica tu red e intenta de nuevo.');
     }
   }
 
@@ -161,9 +258,7 @@
     if (!panel) createPanel();
     isOpen = !isOpen;
     panel.classList.toggle('chat-open', isOpen);
-    if (isOpen) {
-      inputEl.focus();
-    }
+    if (isOpen) inputEl.focus();
   }
 
   window.StarkenFlow = window.StarkenFlow || {};

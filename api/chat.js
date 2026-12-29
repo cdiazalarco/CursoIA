@@ -20,9 +20,14 @@ export default async function handler(req) {
     return new Response(JSON.stringify({ error: 'messages array required' }), { status: 400, headers: { 'Content-Type': 'application/json' } });
   }
 
+  const isVoiceMode = messages.some(m => m.content && m.content.includes('[MODO VOZ ACTIVO'));
+  const voiceInstructions = isVoiceMode
+    ? ' MODO VOZ: responde con oraciones cortas y conversacionales. No uses asteriscos, tablas, bloques de codigo ni listas con vinetas. Escribe los numeros en palabras cuando sean pequenos. Usa un tono calido y directo como si hablaras en persona.'
+    : '';
+
   const systemPrompt = {
     role: 'system',
-    content: 'Eres un asistente de gestion de proyectos Kanban para operaciones logisticas. Responde en espanol, de forma concisa y practica. Ayudas a gestionar tableros, tarjetas, prioridades y flujos de trabajo. Puedes identificar tareas por persona, sugerir priorizacion, detectar cuellos de botella y recomendar acciones. Si el usuario pregunta por una persona, lista sus tarjetas pendientes con columna y prioridad.'
+    content: 'Eres un asistente de gestion de proyectos Kanban para operaciones logisticas. Responde en espanol, de forma concisa y practica. Ayudas a gestionar tableros, tarjetas, prioridades y flujos de trabajo. Puedes identificar tareas por persona, sugerir priorizacion, detectar cuellos de botella y recomendar acciones. Si el usuario pregunta por una persona, lista sus tarjetas pendientes con columna y prioridad.' + voiceInstructions
   };
 
   const controller = new AbortController();

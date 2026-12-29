@@ -1873,3 +1873,30 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 [data-theme="dark"] .chat-bubble-bot { background: var(--surface-2, #334155); }
 [data-theme="dark"] .chat-input { background: var(--surface-2, #1e293b); }
+
+/* ── Voice Controls ── */
+.chat-header-right { display: flex; align-items: center; gap: 6px; }
+.voice-toggle { background: none; border: 1px solid rgba(255,255,255,.3); color: #fff; width: 32px; height: 32px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .15s, border-color .15s; }
+.voice-toggle:hover { background: rgba(255,255,255,.12); }
+.voice-toggle.active { background: rgba(255,255,255,.2); border-color: #fff; }
+
+.chat-mic { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border, #e2e8f0); background: var(--surface-1, #fff); color: var(--text-1, #1e293b); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all .15s; flex-shrink: 0; }
+.chat-mic:hover { border-color: var(--starken-green, #008B45); color: var(--starken-green, #008B45); }
+.chat-mic.listening { background: #ef4444; border-color: #ef4444; color: #fff; animation: micPulse 1.5s ease-in-out infinite; }
+.chat-mic.processing { opacity: .6; cursor: wait; }
+@keyframes micPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(239,68,68,.4); } 50% { box-shadow: 0 0 0 8px rgba(239,68,68,0); } }
+
+.mic-pulse { display: flex; gap: 3px; align-items: center; height: 18px; }
+.mic-pulse span { display: block; width: 3px; background: #fff; border-radius: 2px; animation: micWave .8s ease-in-out infinite; }
+.mic-pulse span:nth-child(1) { height: 8px; animation-delay: 0s; }
+.mic-pulse span:nth-child(2) { height: 14px; animation-delay: .15s; }
+.mic-pulse span:nth-child(3) { height: 10px; animation-delay: .3s; }
+@keyframes micWave { 0%,100% { transform: scaleY(.6); } 50% { transform: scaleY(1.2); } }
+
+.bubble-listen-btn { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--border, #e2e8f0); background: var(--surface-1, #fff); color: var(--text-2, #64748b); cursor: pointer; margin-left: 6px; vertical-align: middle; transition: all .15s; flex-shrink: 0; }
+.bubble-listen-btn:hover { color: var(--starken-green, #008B45); border-color: var(--starken-green, #008B45); }
+
+.chat-bubble-system { background: var(--warning-soft, #fef3c7); color: var(--warning-text, #92400e); font-size: 12px; padding: 6px 12px; border-radius: 8px; text-align: center; }
+
+[data-theme="dark"] .chat-mic { background: var(--surface-2, #1e293b); border-color: var(--border, #334155); color: var(--text-1, #e2e8f0); }
+[data-theme="dark"] .bubble-listen-btn { background: var(--surface-2, #334155); border-color: var(--border, #475569); color: var(--text-2, #94a3b8); }
