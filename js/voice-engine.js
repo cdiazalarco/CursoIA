@@ -8,6 +8,7 @@
   let currentAudio = null;
   let premiumVoice = null;
   let voicesLoaded = false;
+  let speechRate = 0.95;
 
   // ── Text processing for speech ──
   function textToSpeechReady(text) {
@@ -93,7 +94,7 @@
       const utt = new SpeechSynthesisUtterance(chunks[idx]);
       if (premiumVoice) utt.voice = premiumVoice;
       utt.lang = 'es-CL';
-      utt.rate = 0.95;
+      utt.rate = speechRate;
       utt.pitch = 1.05;
       if (idx === 0 && onStart) utt.onstart = onStart;
       utt.onend = () => { idx++; speakNext(); };
@@ -181,6 +182,8 @@
     startListening,
     stopListening,
     get sttAvailable() { return !!SpeechRecognition; },
+    get rate() { return speechRate; },
+    set rate(v) { speechRate = Math.max(0.5, Math.min(1.5, v)); },
     textToSpeechReady
   };
 })();

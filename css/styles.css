@@ -1876,9 +1876,27 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 /* ── Voice Controls ── */
 .chat-header-right { display: flex; align-items: center; gap: 6px; }
-.voice-toggle { background: none; border: 1px solid rgba(255,255,255,.3); color: #fff; width: 32px; height: 32px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .15s, border-color .15s; }
+.voice-toggle { background: none; border: 1px solid rgba(255,255,255,.3); color: #fff; padding: 4px 8px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 4px; transition: background .15s, border-color .15s; font-size: 11px; font-weight: 500; white-space: nowrap; }
 .voice-toggle:hover { background: rgba(255,255,255,.12); }
-.voice-toggle.active { background: rgba(255,255,255,.2); border-color: #fff; }
+.voice-toggle.active { background: rgba(255,255,255,.25); border-color: #fff; }
+.voice-toggle-label { pointer-events: none; }
+
+.voice-options-btn { background: none; border: 1px solid rgba(255,255,255,.3); color: #fff; width: 28px; height: 28px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .15s; }
+.voice-options-btn:hover { background: rgba(255,255,255,.12); }
+.voice-options-btn.active { background: rgba(255,255,255,.2); }
+
+.voice-options-panel { background: var(--surface-1, #fff); border-bottom: 1px solid var(--border, #e2e8f0); padding: 10px 16px; display: flex; flex-direction: column; gap: 10px; }
+.voice-opt-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--text-2, #64748b); }
+.voice-opt-row label:first-child { flex: 1; }
+.voice-speed { width: 80px; accent-color: var(--starken-green, #008B45); }
+.voice-speed-val { font-size: 11px; min-width: 36px; text-align: right; font-variant-numeric: tabular-nums; }
+
+.switch { position: relative; display: inline-block; width: 36px; height: 20px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.switch .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background: var(--border, #cbd5e1); border-radius: 20px; transition: background .2s; }
+.switch .slider::before { content: ''; position: absolute; height: 16px; width: 16px; left: 2px; bottom: 2px; background: #fff; border-radius: 50%; transition: transform .2s; }
+.switch input:checked + .slider { background: var(--starken-green, #008B45); }
+.switch input:checked + .slider::before { transform: translateX(16px); }
 
 .chat-mic { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border, #e2e8f0); background: var(--surface-1, #fff); color: var(--text-1, #1e293b); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all .15s; flex-shrink: 0; }
 .chat-mic:hover { border-color: var(--starken-green, #008B45); color: var(--starken-green, #008B45); }
@@ -1893,10 +1911,16 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .mic-pulse span:nth-child(3) { height: 10px; animation-delay: .3s; }
 @keyframes micWave { 0%,100% { transform: scaleY(.6); } 50% { transform: scaleY(1.2); } }
 
-.bubble-listen-btn { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--border, #e2e8f0); background: var(--surface-1, #fff); color: var(--text-2, #64748b); cursor: pointer; margin-left: 6px; vertical-align: middle; transition: all .15s; flex-shrink: 0; }
-.bubble-listen-btn:hover { color: var(--starken-green, #008B45); border-color: var(--starken-green, #008B45); }
+.bubble-actions { display: flex; align-items: center; gap: 6px; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border, rgba(0,0,0,.06)); }
+.bubble-listen-btn { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--border, #e2e8f0); background: var(--surface-1, #fff); color: var(--text-2, #64748b); cursor: pointer; transition: all .15s; font-size: 11px; font-weight: 500; white-space: nowrap; }
+.bubble-listen-btn:hover { color: var(--starken-green, #008B45); border-color: var(--starken-green, #008B45); background: var(--brand-soft, rgba(0,139,69,.06)); }
+.bubble-listen-btn.playing { color: #ef4444; border-color: #ef4444; background: rgba(239,68,68,.06); }
+.bubble-listen-btn span { pointer-events: none; }
 
 .chat-bubble-system { background: var(--warning-soft, #fef3c7); color: var(--warning-text, #92400e); font-size: 12px; padding: 6px 12px; border-radius: 8px; text-align: center; }
 
 [data-theme="dark"] .chat-mic { background: var(--surface-2, #1e293b); border-color: var(--border, #334155); color: var(--text-1, #e2e8f0); }
 [data-theme="dark"] .bubble-listen-btn { background: var(--surface-2, #334155); border-color: var(--border, #475569); color: var(--text-2, #94a3b8); }
+[data-theme="dark"] .bubble-actions { border-top-color: rgba(255,255,255,.08); }
+[data-theme="dark"] .voice-options-panel { background: var(--surface-2, #1e293b); border-bottom-color: var(--border, #334155); }
+[data-theme="dark"] .switch .slider { background: var(--border, #475569); }

@@ -68,12 +68,28 @@
           <span>Asistente IA</span>
         </div>
         <div class="chat-header-right">
-          <button type="button" class="voice-toggle" title="Activar lectura de respuestas por voz">
-            <svg class="voice-off-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
-            <svg class="voice-on-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <button type="button" class="voice-toggle" title="Activar lectura automatica de respuestas">
+            <svg class="voice-off-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+            <svg class="voice-on-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            <span class="voice-toggle-label">Auto-voz</span>
+          </button>
+          <button type="button" class="voice-options-btn" title="Opciones de voz">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           </button>
           <button type="button" class="chat-close" title="Cerrar chat">&times;</button>
         </div>
+      </div>
+      <div class="voice-options-panel" style="display:none">
+        <div class="voice-opt-row">
+          <label>Velocidad de lectura</label>
+          <input type="range" class="voice-speed" min="0.5" max="1.5" step="0.1" value="0.95" />
+          <span class="voice-speed-val">0.95x</span>
+        </div>
+        <div class="voice-opt-row">
+          <label>Leer respuestas automaticamente</label>
+          <label class="switch"><input type="checkbox" class="voice-auto-read" /><span class="slider"></span></label>
+        </div>
+      </div>
       </div>
       <div class="chat-messages" role="log" aria-live="polite"></div>
       <form class="chat-input-row" autocomplete="off">
@@ -106,7 +122,37 @@
       voiceToggle.querySelector('.voice-off-icon').style.display = voiceMode ? 'none' : '';
       voiceToggle.querySelector('.voice-on-icon').style.display = voiceMode ? '' : 'none';
       voiceToggle.classList.toggle('active', voiceMode);
-      voiceToggle.title = voiceMode ? 'Desactivar lectura por voz' : 'Activar lectura por voz';
+      voiceToggle.title = voiceMode ? 'Desactivar lectura automatica' : 'Activar lectura automatica';
+      const autoCheck = panel.querySelector('.voice-auto-read');
+      if (autoCheck) autoCheck.checked = voiceMode;
+    });
+
+    // Voice options panel
+    const optBtn = panel.querySelector('.voice-options-btn');
+    const optPanel = panel.querySelector('.voice-options-panel');
+    optBtn.addEventListener('click', () => {
+      const show = optPanel.style.display === 'none';
+      optPanel.style.display = show ? '' : 'none';
+      optBtn.classList.toggle('active', show);
+    });
+
+    const speedSlider = panel.querySelector('.voice-speed');
+    const speedVal = panel.querySelector('.voice-speed-val');
+    speedSlider.addEventListener('input', () => {
+      const v = parseFloat(speedSlider.value);
+      speedVal.textContent = v.toFixed(2) + 'x';
+      const Voice = window.StarkenFlow?.Voice;
+      if (Voice) Voice.rate = v;
+    });
+
+    const autoReadCheck = panel.querySelector('.voice-auto-read');
+    autoReadCheck.addEventListener('change', () => {
+      voiceMode = autoReadCheck.checked;
+      const Voice = window.StarkenFlow?.Voice;
+      if (Voice) Voice.enabled = voiceMode;
+      voiceToggle.querySelector('.voice-off-icon').style.display = voiceMode ? 'none' : '';
+      voiceToggle.querySelector('.voice-on-icon').style.display = voiceMode ? '' : 'none';
+      voiceToggle.classList.toggle('active', voiceMode);
     });
 
     micBtn.addEventListener('click', toggleMic);
@@ -165,27 +211,40 @@
     bubble.className = 'chat-bubble chat-bubble-bot';
     bubble.innerHTML = formatMessage(text);
 
+    const actionsRow = document.createElement('div');
+    actionsRow.className = 'bubble-actions';
+
     const listenBtn = document.createElement('button');
     listenBtn.type = 'button';
     listenBtn.className = 'bubble-listen-btn';
-    listenBtn.title = 'Escuchar';
-    listenBtn.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>';
+    listenBtn.title = 'Leer en voz alta';
+    listenBtn.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg><span>Leer en voz alta</span>';
     let playing = false;
     listenBtn.addEventListener('click', () => {
       const Voice = window.StarkenFlow?.Voice;
       if (!Voice) return;
       if (playing) {
         Voice.stopSpeaking();
-        listenBtn.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>';
-        listenBtn.title = 'Escuchar'; playing = false;
+        listenBtn.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg><span>Leer en voz alta</span>';
+        listenBtn.classList.remove('playing');
+        playing = false;
       } else {
         Voice.speak(text,
-          () => { listenBtn.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>'; listenBtn.title = 'Pausar'; playing = true; },
-          () => { listenBtn.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>'; listenBtn.title = 'Escuchar'; playing = false; }
+          () => {
+            listenBtn.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg><span>Detener</span>';
+            listenBtn.classList.add('playing');
+            playing = true;
+          },
+          () => {
+            listenBtn.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg><span>Leer en voz alta</span>';
+            listenBtn.classList.remove('playing');
+            playing = false;
+          }
         );
       }
     });
-    bubble.appendChild(listenBtn);
+    actionsRow.appendChild(listenBtn);
+    bubble.appendChild(actionsRow);
     div.appendChild(bubble);
     messagesEl.appendChild(div);
     messagesEl.scrollTop = messagesEl.scrollHeight;
