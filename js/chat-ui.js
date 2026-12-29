@@ -26,6 +26,10 @@
       .replace(/\n/g, '<br>');
   }
 
+  function sanitize(s) {
+    return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\x20-\x7E\n]/g, '');
+  }
+
   function getBoardContext() {
     const Store = window.StarkenFlow?.Store;
     if (!Store) return '';
@@ -42,11 +46,11 @@
         const assignee = getMember(c.assigneeId);
         const prio = c.priority || '';
         const blocked = c.blocked ? ' [BLOQUEADA]' : '';
-        return `  - ${c.code} "${c.title}" (${prio}${assignee ? ', asignado a ' + assignee : ''}${blocked})`;
+        return `  - ${c.code} "${sanitize(c.title)}" (${prio}${assignee ? ', asignado a ' + assignee : ''}${blocked})`;
       }).join('\n');
       return `${col.name} (${colCards.length}):\n${list}`;
     }).join('\n');
-    return `\n[Tablero activo: "${board.name}"]\n${detail}`;
+    return `\n[Tablero activo: "${sanitize(board.name)}"]\n${detail}`;
   }
 
   function createPanel() {
